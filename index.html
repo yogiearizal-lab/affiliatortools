@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopee Affiliate — Content Angle Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FF5722;--or2:#E64A19;--or3:#FF8A65;--cream:#FFF8F3;--dark:#1A0A00;--mid:#3D1F0A;--soft:#7A4528;--card:#FFF3EA;--border:#FFD5B8;--muted:#8D6048;--bg-g:#E8F5E9;--bg-b:#E3F2FD;--bg-o:#FBE9E7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 10% 15%,rgba(255,87,34,.07) 0,transparent 50%),radial-gradient(circle at 90% 80%,rgba(255,112,67,.05) 0,transparent 50%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 60px}
+
+/* HEADER */
+header{padding:40px 0 28px;text-align:center;animation:fadeD .6s ease both}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--or);color:#fff;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px}
+.dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1.5s ease infinite}
+h1{font-family:'Syne',sans-serif;font-size:clamp(26px,5vw,44px);font-weight:800;line-height:1.1;color:var(--dark)}
+h1 em{color:var(--or);font-style:normal;position:relative}
+h1 em::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:3px;background:var(--or);border-radius:2px;transform:scaleX(0);animation:lineIn .8s .4s ease forwards}
+.sub{margin-top:10px;color:var(--soft);font-size:14px;line-height:1.6}
+
+/* DEPLOY PANEL */
+.deploy-panel{background:linear-gradient(135deg,#1A0A00 0%,#3D1F0A 100%);border-radius:20px;padding:26px 30px;margin-bottom:18px;animation:fadeU .5s .05s ease both}
+.dp-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--or3);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.dp-sub{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:18px}
+.dp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.ds{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px}
+.ds-num{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--or3);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.ds-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.ds-text{font-size:12px;color:rgba(255,255,255,.6);line-height:1.55}
+.ds-text a{color:var(--or3);text-decoration:none}
+.ds-text a:hover{text-decoration:underline}
+.ds-text code{background:rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;font-size:11px;font-family:monospace}
+
+/* API KEY */
+.apikey-panel{background:#fff;border:2px solid var(--border);border-radius:20px;padding:24px 28px;margin-bottom:18px;animation:fadeU .5s .1s ease both}
+.ak-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-wrap:wrap;gap:8px}
+.ak-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);display:flex;align-items:center;gap:6px}
+.ak-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;background:#f5f5f5;color:#888;transition:all .3s}
+.ak-status.ok{background:var(--bg-g);color:#2E7D32}
+.ak-status.fail{background:#FFEBEE;color:#C62828}
+.ak-desc{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+.ak-desc a{color:var(--or);font-weight:500;text-decoration:none}
+.ak-desc a:hover{text-decoration:underline}
+.ak-row{display:flex;gap:8px;align-items:stretch}
+.ak-wrap{position:relative;flex:1}
+#apikey{width:100%;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:11px 42px 11px 14px;outline:none;transition:border-color .2s,box-shadow .2s;color:var(--dark)}
+#apikey:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,87,34,.12);background:#fff}
+.eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);padding:2px}
+.btn-test{background:var(--dark);color:#fff;border:none;border-radius:10px;padding:0 18px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;cursor:pointer;white-space:nowrap;transition:background .2s;flex-shrink:0}
+.btn-test:hover{background:var(--mid)}
+.btn-test:disabled{opacity:.5;cursor:not-allowed}
+
+/* GUIDE ACCORDION */
+.g-toggle{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:background .2s}
+.g-toggle:hover{background:#FFE8D6}
+.g-toggle-lbl{font-size:13px;font-weight:500;color:var(--mid);display:flex;align-items:center;gap:7px}
+.g-arrow{font-size:12px;transition:transform .3s}
+.g-arrow.open{transform:rotate(180deg)}
+.g-body{display:none;margin-top:10px;padding:16px;background:var(--card);border-radius:10px;border:1.5px solid var(--border)}
+.g-body.open{display:block}
+.gstep{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.gstep:last-child{margin-bottom:0}
+.gstep-n{width:24px;height:24px;background:var(--or);color:#fff;border-radius:50%;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.gstep-t{font-size:13px;color:var(--mid);line-height:1.55}
+.gstep-t strong{color:var(--dark)}
+.gstep-t a{color:var(--or);font-weight:500;text-decoration:none}
+.gstep-t a:hover{text-decoration:underline}
+.gstep-t code{background:#fff;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12px;font-family:monospace;color:var(--or2)}
+
+/* CARDS */
+.card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:28px 32px;margin-bottom:18px;box-shadow:0 4px 20px rgba(255,87,34,.06);animation:fadeU .5s ease both}
+.card-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);margin-bottom:18px;display:flex;align-items:center;gap:7px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+input,select,textarea{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--dark);background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,87,34,.12);background:#fff}
+textarea{resize:vertical;min-height:76px}
+
+/* TAGS */
+.tag-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:500;color:var(--mid);user-select:none}
+.tag.active{background:var(--or);border-color:var(--or);color:#fff}
+.tag .x{font-size:10px;opacity:.75;cursor:pointer}
+.hint-box{background:var(--card);border:1.5px dashed var(--border);border-radius:10px;padding:14px;margin-top:10px;display:none}
+.hint-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#fff;border:1px solid var(--border);border-radius:7px;padding:4px 9px;font-size:12px;color:var(--soft);cursor:pointer;transition:all .15s}
+.chip:hover{background:var(--or);color:#fff;border-color:var(--or);transform:translateY(-1px)}
+
+/* SLIDER */
+.slider-row{display:flex;align-items:center;gap:12px}
+input[type="range"]{flex:1;-webkit-appearance:none;background:var(--border);height:4px;border-radius:4px;border:none;padding:0;cursor:pointer}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--or);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(255,87,34,.4);cursor:pointer}
+.sval{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--or);min-width:50px;text-align:right}
+
+/* GEN BUTTON */
+.btn-gen{width:100%;padding:16px;background:linear-gradient(135deg,var(--or) 0%,var(--or2) 100%);color:#fff;border:none;border-radius:14px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 20px rgba(255,87,34,.35);transition:all .2s;position:relative;overflow:hidden;margin-top:8px}
+.btn-gen::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15) 0,transparent 100%);opacity:0;transition:opacity .2s}
+.btn-gen:hover::before{opacity:1}
+.btn-gen:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,87,34,.45)}
+.btn-gen:active{transform:translateY(0)}
+.btn-gen:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.spin{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+
+/* OUTPUT */
+#out{display:none;animation:fadeU .5s ease both}
+.out-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.out-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--dark)}
+.act-btns{display:flex;gap:8px}
+.btn-sm{padding:8px 15px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid;transition:all .15s}
+.btn-dark{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn-dark:hover{background:var(--mid)}
+.btn-ghost{background:transparent;color:var(--soft);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--or);color:var(--or)}
+.angles-grid{display:grid;gap:14px;margin-bottom:18px}
+.acard{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 24px;position:relative;overflow:hidden;animation:fadeU .4s ease both;transition:box-shadow .2s,transform .2s}
+.acard:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,87,34,.1)}
+.acard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--or);border-radius:4px 0 0 4px}
+.anum{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.atitle{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.3}
+.ahook{background:var(--card);border-left:3px solid var(--or);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;font-style:italic;color:var(--mid);margin-bottom:12px;line-height:1.5}
+.ameta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:500}
+.pill.g{background:var(--bg-g);color:#2E7D32}
+.pill.b{background:var(--bg-b);color:#1565C0}
+.pill.o{background:var(--bg-o);color:var(--or2)}
+.adetail{font-size:13px;color:var(--soft);line-height:1.65}
+.script-blk{background:var(--dark);border-radius:14px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
+.script-blk::before{content:'SCRIPT TEMPLATE';position:absolute;top:14px;right:18px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.15)}
+.slbl{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.sline{display:flex;gap:14px;margin-bottom:12px}
+.stime{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--or3);min-width:60px;padding-top:1px;flex-shrink:0}
+.scnt{font-size:13px;color:rgba(255,255,255,.82);line-height:1.6}
+.scnt strong{color:#fff;font-weight:500}
+.htag-box{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:18px}
+.hlbl{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.htag-list{display:flex;flex-wrap:wrap;gap:7px}
+.ht{background:#fff;border:1px solid var(--border);border-radius:7px;padding:4px 11px;font-size:12px;color:var(--or2);font-weight:500}
+.tips-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.tip{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px}
+.tip-ico{font-size:20px;margin-bottom:6px}
+.tip-t{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.tip-d{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* LOADING */
+#lov{display:none;position:fixed;inset:0;background:rgba(255,248,243,.93);z-index:100;align-items:center;justify-content:center;flex-direction:column;gap:14px;backdrop-filter:blur(4px)}
+#lov.on{display:flex}
+.lov-logo{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--or);animation:blink 1.5s ease infinite}
+.lov-bar{width:200px;height:3px;background:var(--border);border-radius:3px;overflow:hidden}
+.lov-inner{height:100%;background:var(--or);border-radius:3px;animation:lbar 2s ease infinite}
+.lov-txt{font-size:13px;color:var(--soft);text-align:center}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:200;transition:transform .3s;white-space:nowrap}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.div{height:1px;background:var(--border);margin:20px 0}
+footer{text-align:center;padding:20px 0;font-size:12px;color:var(--muted)}
+
+@keyframes fadeD{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes lineIn{to{transform:scaleX(1)}}
+@keyframes lbar{0%{width:0%;margin-left:0}50%{width:80%;margin-left:0}100%{width:0%;margin-left:100%}}
+</style>
+</head>
+<body>
+
+<div id="lov">
+  <div class="lov-logo">🛍️ Generating...</div>
+  <div class="lov-bar"><div class="lov-inner"></div></div>
+  <div class="lov-txt">Meracik angle konten terbaik untukmu...</div>
+</div>
+<div id="toast"></div>
+
+<div class="wrap">
+
+<header>
+  <div class="badge"><span class="dot"></span> Shopee Affiliate Tools</div>
+  <h1>Content Angle <em>Generator</em></h1>
+  <p class="sub">Berbasis Google Suggest + Data Pintar · Buat video yang dicari orang &amp; mudah closing</p>
+</header>
+
+<!-- DEPLOY GUIDE -->
+<div class="deploy-panel">
+  <div class="dp-title">🚀 Cara Deploy ke GitHub Pages</div>
+  <div class="dp-sub">Bagikan tools ini ke peserta workshop — gratis, tanpa server, tanpa coding</div>
+  <div class="dp-grid">
+    <div class="ds"><div class="ds-num">Langkah 01</div><div class="ds-title">Buat Akun GitHub</div><div class="ds-text">Daftar gratis di <a href="https://github.com" target="_blank">github.com</a> jika belum punya</div></div>
+    <div class="ds"><div class="ds-num">Langkah 02</div><div class="ds-title">Buat Repository</div><div class="ds-text">Klik <code>New</code> → beri nama <code>shopee-tools</code> → pilih <code>Public</code> → Create</div></div>
+    <div class="ds"><div class="ds-num">Langkah 03</div><div class="ds-title">Upload File HTML</div><div class="ds-text"><code>Add file → Upload files</code> → drag &amp; drop file ini → <code>Commit changes</code></div></div>
+    <div class="ds"><div class="ds-num">Langkah 04</div><div class="ds-title">Aktifkan Pages</div><div class="ds-text">Settings → Pages → Source: <code>Deploy from branch</code> → Branch: <code>main</code> → Save</div></div>
+    <div class="ds"><div class="ds-num">Langkah 05</div><div class="ds-title">Share URL-nya!</div><div class="ds-text">URL otomatis: <code>username.github.io/shopee-tools</code> — bagikan via WA atau QR code</div></div>
+    <div class="ds"><div class="ds-num">Info Peserta</div><div class="ds-title">API Key Sendiri</div><div class="ds-text">Setiap peserta input API key dari <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> — ada free credit $5</div></div>
+  </div>
+</div>
+
+<!-- API KEY -->
+<div class="apikey-panel">
+  <div class="ak-head">
+    <div class="ak-title">🔑 Anthropic API Key</div>
+    <div class="ak-status" id="ak-status">● Belum diset</div>
+  </div>
+  <div class="ak-desc">
+    API Key dibutuhkan untuk mengaktifkan fitur AI. Key kamu <strong>tidak disimpan</strong> di server manapun — hanya ada di browser ini saja.<br>
+    Belum punya? Daftar gratis di <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> → API Keys → Create Key.
+  </div>
+  <div class="ak-row">
+    <div class="ak-wrap">
+      <input type="password" id="apikey" placeholder="sk-ant-api03-xxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off" oninput="onKeyInput()">
+      <button class="eye" onclick="toggleEye()" title="Tampilkan/sembunyikan">👁</button>
+    </div>
+    <button class="btn-test" id="btn-test" onclick="testKey()">Test Key</button>
+  </div>
+  <div class="g-toggle" onclick="toggleGuide()">
+    <div class="g-toggle-lbl">📖 Cara mendapatkan API Key gratis — langkah demi langkah</div>
+    <div class="g-arrow" id="g-arrow">▼</div>
+  </div>
+  <div class="g-body" id="g-body">
+    <div class="gstep"><div class="gstep-n">1</div><div class="gstep-t">Buka <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> → klik <strong>Sign Up</strong> (gratis, cukup email)</div></div>
+    <div class="gstep"><div class="gstep-n">2</div><div class="gstep-t">Setelah login, klik menu <strong>API Keys</strong> di sidebar kiri</div></div>
+    <div class="gstep"><div class="gstep-n">3</div><div class="gstep-t">Klik <strong>Create Key</strong> → beri nama misal <code>workshop-key</code> → klik <strong>Create</strong></div></div>
+    <div class="gstep"><div class="gstep-n">4</div><div class="gstep-t">Copy key yang muncul (dimulai <code>sk-ant-...</code>) — <strong>simpan baik-baik</strong>, hanya tampil sekali!</div></div>
+    <div class="gstep"><div class="gstep-n">5</div><div class="gstep-t">Paste di kotak di atas, klik <strong>Test Key</strong> untuk memastikan aktif ✅</div></div>
+    <div class="gstep"><div class="gstep-n">💡</div><div class="gstep-t">Akun baru dapat <strong>free credit $5</strong> — cukup untuk ratusan kali generate konten!</div></div>
+  </div>
+</div>
+
+<!-- DATA PRODUK -->
+<div class="card" style="animation-delay:.15s">
+  <div class="card-title">🛒 Data Produk</div>
+  <div class="two-col">
+    <div class="field"><label>Nama Produk</label><input type="text" id="pname" placeholder="cth: masker wajah korea"></div>
+    <div class="field"><label>Kategori</label>
+      <select id="cat">
+        <option value="">— Pilih Kategori —</option>
+        <option>Skincare &amp; Kecantikan</option><option>Fashion &amp; Pakaian</option>
+        <option>Makanan &amp; Minuman</option><option>Perlengkapan Rumah</option>
+        <option>Elektronik &amp; Gadget</option><option>Kesehatan &amp; Suplemen</option>
+        <option>Ibu &amp; Bayi</option><option>Olahraga &amp; Outdoor</option>
+        <option>Peralatan Masak</option><option>Otomotif &amp; Aksesori</option>
+        <option>Tas &amp; Sepatu</option><option>Lainnya</option>
+      </select>
+    </div>
+    <div class="field"><label>Rentang Harga</label>
+      <select id="price">
+        <option>Di bawah Rp 25.000</option><option>Rp 25.000 – 50.000</option>
+        <option>Rp 50.000 – 100.000</option><option>Rp 100.000 – 300.000</option>
+        <option>Rp 300.000 – 500.000</option><option>Di atas Rp 500.000</option>
+      </select>
+    </div>
+    <div class="field"><label>Rating Produk</label>
+      <select id="rating">
+        <option>4.9 ⭐ (Excellent)</option><option>4.7 – 4.8 ⭐ (Sangat Bagus)</option>
+        <option>4.5 – 4.6 ⭐ (Bagus)</option><option>4.0 – 4.4 ⭐ (Cukup)</option>
+        <option>Di bawah 4.0 ⭐</option>
+      </select>
+    </div>
+    <div class="field full"><label>Jumlah Terjual (dari Data Pintar)</label><input type="text" id="sold" placeholder="cth: 10.000+ terjual bulan ini"></div>
+  </div>
+</div>
+
+<!-- GOOGLE SUGGEST -->
+<div class="card" style="animation-delay:.2s">
+  <div class="card-title">🔍 Data Google Suggest</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5">Masukkan keyword autocomplete yang muncul saat ketik nama produk di Google. Pilih kategori dulu untuk tampilkan chip inspirasi.</p>
+  <div class="field">
+    <label>Tambah Keyword</label>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="sug-inp" placeholder="Ketik keyword lalu tekan Enter" style="flex:1">
+      <button onclick="addTag()" style="background:var(--or);color:#fff;border:none;border-radius:10px;padding:0 18px;font-size:18px;cursor:pointer;flex-shrink:0">+</button>
+    </div>
+  </div>
+  <div class="tag-wrap" id="tag-wrap"></div>
+  <div class="hint-box" id="hint-box">
+    <div class="hint-lbl">💡 Contoh Google Suggest Populer</div>
+    <div class="chips" id="hint-chips"></div>
+  </div>
+</div>
+
+<!-- AUDIENS -->
+<div class="card" style="animation-delay:.25s">
+  <div class="card-title">🎯 Target Audiens &amp; Strategi</div>
+  <div class="two-col">
+    <div class="field"><label>Target Audiens</label>
+      <select id="audience">
+        <option>Remaja &amp; Gen Z (15–24 thn)</option><option>Milenial (25–35 thn)</option>
+        <option>Ibu Rumah Tangga</option><option>Pekerja Kantoran</option>
+        <option>Pengusaha UMKM</option><option>Semua Kalangan</option>
+      </select>
+    </div>
+    <div class="field"><label>Durasi Video</label>
+      <select id="dur">
+        <option>15–30 detik (Quick Viral)</option><option>30–60 detik (Standard Review)</option>
+        <option>60–90 detik (Deep Review)</option><option>90+ detik (Tutorial)</option>
+      </select>
+    </div>
+    <div class="field"><label>Tone Konten</label>
+      <select id="tone">
+        <option>Jujur &amp; Relatable</option><option>Energik &amp; Hype</option>
+        <option>Informatif &amp; Edukatif</option><option>Lucu &amp; Casual</option>
+        <option>Elegan &amp; Premium</option>
+      </select>
+    </div>
+    <div class="field"><label>Jumlah Angle</label>
+      <div class="slider-row">
+        <input type="range" id="acount" min="2" max="5" value="3" oninput="document.getElementById('aval').textContent=this.value+' angle'">
+        <div class="sval" id="aval">3 angle</div>
+      </div>
+    </div>
+    <div class="field full"><label>Keunggulan / USP (opsional)</label><textarea id="usp" placeholder="cth: bebas paraben, cocok kulit sensitif, sudah BPOM, garansi 30 hari..."></textarea></div>
+  </div>
+</div>
+
+<!-- GENERATE -->
+<button class="btn-gen" id="genbtn" onclick="generate()">
+  <span id="btn-txt">🚀 Generate Content Angles</span>
+  <div class="spin" id="spin"></div>
+</button>
+
+<!-- OUTPUT -->
+<div id="out">
+  <div class="div"></div>
+  <div class="out-head">
+    <div class="out-title">✨ Hasil Analisis Konten</div>
+    <div class="act-btns">
+      <button class="btn-sm btn-dark" onclick="copyAll()">📋 Copy Semua</button>
+      <button class="btn-sm btn-ghost" onclick="document.getElementById('out').style.display='none'">↺ Reset</button>
+    </div>
+  </div>
+  <div class="angles-grid" id="angles-grid"></div>
+  <div class="script-blk" id="script-blk"></div>
+  <div class="htag-box" id="htag-box"></div>
+  <div class="tips-row" id="tips-row"></div>
+</div>
+
+<footer>Shopee Affiliate Content Generator · Powered by Anthropic AI · Untuk UMKM Indonesia 🇮🇩</footer>
+</div>
+
+<script>
+// ── API KEY ──────────────────────────────────
+function getKey(){return document.getElementById('apikey').value.trim()}
+function onKeyInput(){
+  const s=document.getElementById('ak-status'),v=getKey();
+  if(!v){s.textContent='● Belum diset';s.className='ak-status';return}
+  if(v.startsWith('sk-ant-')){s.textContent='● Key terdeteksi';s.className='ak-status'}
+  else{s.textContent='● Format salah';s.className='ak-status fail'}
+}
+function toggleEye(){const i=document.getElementById('apikey');i.type=i.type==='password'?'text':'password'}
+async function testKey(){
+  const key=getKey();
+  if(!key){toast('Masukkan API Key dulu!');return}
+  const btn=document.getElementById('btn-test');
+  btn.disabled=true;btn.textContent='Testing...';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:10,messages:[{role:'user',content:'hi'}]})
+    });
+    const d=await r.json();
+    const st=document.getElementById('ak-status');
+    if(d.content){st.textContent='✅ Key Valid & Aktif';st.className='ak-status ok';toast('✅ API Key valid! Siap digunakan.')}
+    else{st.textContent='❌ Key Tidak Valid';st.className='ak-status fail';toast('❌ Key tidak valid. Cek kembali.')}
+  }catch(e){document.getElementById('ak-status').textContent='❌ Gagal';document.getElementById('ak-status').className='ak-status fail';toast('❌ Gagal terhubung. Cek koneksi.')}
+  btn.disabled=false;btn.textContent='Test Key';
+}
+function toggleGuide(){
+  document.getElementById('g-body').classList.toggle('open');
+  document.getElementById('g-arrow').classList.toggle('open');
+}
+
+// ── SUGGEST TAGS ─────────────────────────────
+const tags=[];
+const hintMap={
+  'Skincare & Kecantikan':['murah tapi bagus','untuk kulit sensitif','untuk remaja','rekomendasi dokter','korea terbaik','bebas paraben','untuk kulit berminyak','bpom terdaftar'],
+  'Makanan & Minuman':['halal terjamin','kekinian viral','cocok diet','tanpa pengawet','enak banget','murah meriah','untuk anak-anak','oleh-oleh'],
+  'Fashion & Pakaian':['aesthetic','murah branded','size jumbo','premium look','nyaman dipakai','anti kusut','bahan adem','viral tiktok'],
+  'Elektronik & Gadget':['tahan lama','garansi resmi','murah berkualitas','rekomendasi 2025','anti lemot','cepat cas','original'],
+  'Perlengkapan Rumah':['hemat listrik','anti karat','multifungsi','mudah dibersihkan','estetik','tahan lama','ramah lingkungan'],
+  'Ibu & Bayi':['aman bayi','rekomendasi dokter','bebas bahan kimia','lembut di kulit','sudah bpom','harga terjangkau'],
+  'Kesehatan & Suplemen':['halal mui','bpom resmi','terbukti ampuh','tanpa efek samping','dokter recommended','harga terjangkau'],
+};
+document.getElementById('sug-inp').addEventListener('keypress',e=>{if(e.key==='Enter')addTag()});
+document.getElementById('cat').addEventListener('change',function(){
+  const h=hintMap[this.value];const hb=document.getElementById('hint-box');const hc=document.getElementById('hint-chips');
+  if(h){hc.innerHTML='';h.forEach(s=>{const c=document.createElement('div');c.className='chip';c.textContent=s;c.onclick=()=>{document.getElementById('sug-inp').value=s;addTag()};hc.appendChild(c)});hb.style.display='block'}
+  else hb.style.display='none';
+});
+function addTag(){
+  const inp=document.getElementById('sug-inp'),v=inp.value.trim();
+  if(!v||tags.includes(v)){inp.value='';return}
+  tags.push(v);renderTags();inp.value='';
+}
+function renderTags(){
+  const w=document.getElementById('tag-wrap');w.innerHTML='';
+  tags.forEach((t,i)=>{const el=document.createElement('div');el.className='tag active';el.innerHTML=`${t} <span class="x" onclick="rmTag(${i})">✕</span>`;w.appendChild(el)});
+}
+function rmTag(i){tags.splice(i,1);renderTags()}
+
+// ── GENERATE ─────────────────────────────────
+async function generate(){
+  const key=getKey();
+  if(!key){toast('⚠️ Masukkan API Key dulu!');return}
+  if(!key.startsWith('sk-ant-')){toast('⚠️ Format API Key salah!');return}
+  const pname=document.getElementById('pname').value.trim();
+  if(!pname){toast('⚠️ Masukkan nama produk!');return}
+  const cat=document.getElementById('cat').value||'Umum';
+  const price=document.getElementById('price').value;
+  const rating=document.getElementById('rating').value;
+  const sold=document.getElementById('sold').value||'tidak disebutkan';
+  const audience=document.getElementById('audience').value;
+  const dur=document.getElementById('dur').value;
+  const tone=document.getElementById('tone').value;
+  const acount=document.getElementById('acount').value;
+  const usp=document.getElementById('usp').value;
+  const suggests=tags.length?tags.join(', '):'tidak ada';
+  setLoad(true);
+  const prompt=`Kamu adalah ahli strategi konten Shopee Affiliate Video Creator Indonesia.
+DATA PRODUK: Nama: ${pname}, Kategori: ${cat}, Harga: ${price}, Rating: ${rating}, Terjual: ${sold}, USP: ${usp||'tidak disebutkan'}
+DATA GOOGLE SUGGEST: ${suggests}
+PARAMETER: Audiens: ${audience}, Durasi: ${dur}, Tone: ${tone}, Jumlah angle: ${acount}
+Buat strategi konten video Shopee Affiliate SPESIFIK dan LANGSUNG BISA DIPAKAI.
+Respons HANYA JSON valid tanpa backtick:
+{"angles":[{"num":1,"title":"judul angle max 10 kata","hook":"kalimat pembuka kuat 1-2 kalimat","potential":"Tinggi/Sedang/Rendah","audience_fit":"deskripsi singkat","closing_difficulty":"Mudah/Sedang/Sulit","detail":"penjelasan 3-4 kalimat"}],"script_template":{"hook_0_3":"...","problem_3_15":"...","review_15_40":"...","cta_40_end":"..."},"hashtags":["tag1","tag2","tag3","tag4","tag5","tag6","tag7","tag8","tag9","tag10"],"pro_tips":[{"icon":"🎬","title":"...","text":"..."},{"icon":"📊","title":"...","text":"..."},{"icon":"💰","title":"...","text":"..."}]}
+Semua dalam BAHASA INDONESIA natural dan sesuai gaya creator lokal.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1800,messages:[{role:'user',content:prompt}]})
+    });
+    const d=await r.json();
+    if(d.error){toast('❌ '+d.error.message);return}
+    const raw=d.content.map(i=>i.text||'').join('');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    renderOut(JSON.parse(clean));
+  }catch(e){toast('❌ Gagal generate. Cek API Key & koneksi.');console.error(e)}
+  finally{setLoad(false)}
+}
+
+// ── RENDER ────────────────────────────────────
+function renderOut(data){
+  const grid=document.getElementById('angles-grid');grid.innerHTML='';
+  data.angles.forEach((a,i)=>{
+    const pc=a.potential==='Tinggi'?'g':a.potential==='Sedang'?'b':'o';
+    const cc=a.closing_difficulty==='Mudah'?'g':a.closing_difficulty==='Sedang'?'b':'o';
+    const el=document.createElement('div');el.className='acard';el.style.animationDelay=`${i*.08}s`;
+    el.innerHTML=`<div class="anum">Angle ${a.num}</div><div class="atitle">${a.title}</div><div class="ahook">"${a.hook}"</div><div class="ameta"><span class="pill ${pc}">📈 Potensi: ${a.potential}</span><span class="pill b">🎯 ${a.audience_fit}</span><span class="pill ${cc}">💰 Closing: ${a.closing_difficulty}</span></div><div class="adetail">${a.detail}</div>`;
+    grid.appendChild(el);
+  });
+  const s=data.script_template;
+  document.getElementById('script-blk').innerHTML=`<div class="slbl">🎬 Script Template Video</div><div class="sline"><div class="stime">0–3 dtk</div><div class="scnt"><strong>HOOK:</strong> ${s.hook_0_3}</div></div><div class="sline"><div class="stime">3–15 dtk</div><div class="scnt"><strong>PROBLEM:</strong> ${s.problem_3_15}</div></div><div class="sline"><div class="stime">15–40 dtk</div><div class="scnt"><strong>REVIEW:</strong> ${s.review_15_40}</div></div><div class="sline"><div class="stime">40+ dtk</div><div class="scnt"><strong>CTA:</strong> ${s.cta_40_end}</div></div>`;
+  document.getElementById('htag-box').innerHTML=`<div class="hlbl"># Hashtag Rekomendasi</div><div class="htag-list">${data.hashtags.map(h=>`<span class="ht">#${h.replace(/^#/,'')}</span>`).join('')}</div>`;
+  document.getElementById('tips-row').innerHTML=data.pro_tips.map(t=>`<div class="tip"><div class="tip-ico">${t.icon}</div><div class="tip-t">${t.title}</div><div class="tip-d">${t.text}</div></div>`).join('');
+  const o=document.getElementById('out');o.style.display='block';
+  o.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── UTILS ─────────────────────────────────────
+function setLoad(on){
+  document.getElementById('lov').classList.toggle('on',on);
+  document.getElementById('genbtn').disabled=on;
+  document.getElementById('btn-txt').style.display=on?'none':'inline';
+  document.getElementById('spin').style.display=on?'block':'none';
+}
+function copyAll(){
+  const t=[document.getElementById('angles-grid').innerText,document.getElementById('script-blk').innerText,document.getElementById('htag-box').innerText].join('\n\n---\n\n');
+  navigator.clipboard.writeText(t).then(()=>toast('✅ Berhasil dicopy!'));
+}
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+</script>
+</body>
+</html>
